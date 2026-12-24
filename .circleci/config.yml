@@ -6,7 +6,7 @@ orbs:
 jobs:
   test_and_build:
     docker:
-      - image: cimg/node:24.22.1
+      - image: cimg/node:24.24.0
     steps:
       - checkout
       - node/install-packages:
@@ -34,6 +34,9 @@ jobs:
       - run:
           name: Build Project
           command: yarn build
+      - run:
+          name: Run Smoke Test
+          command: yarn test:smoke
       - persist_to_workspace:
           root: .
           paths:
@@ -41,7 +44,7 @@ jobs:
 
   publish:
     docker:
-      - image: cimg/node:24.22.1
+      - image: cimg/node:24.24.0
     steps:
       - attach_workspace:
           at: .
